@@ -24,3 +24,8 @@ console.log(booleanValue)
 // [] => true
 // {} => true
 // "false" => true
+
+console.log(Boolean("0"));
+
+let marks = 90
+marks > 90 ? console.log("A grade") : console.log("B grade")

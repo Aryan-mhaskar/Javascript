@@ -1,6 +1,6 @@
 "use strict"; // treat all JS code as newer version
 //Data types
-//1. Primitive data types: number, string, boolean, null, undefined, symbol
+//1. Primitive data types: number, string, boolean, null, undefined, symbol,bigint
 //2. Reference data types: object
 
 console.log(typeof 123) // number
@@ -11,7 +11,17 @@ console.log(typeof undefined) // undefined
 console.log(typeof Symbol("id")) // symbol;
 
 //explain symbol
+let obj = {
+    name: "John",
+    uid: 1 // unique identifier
+}
+let u1 = Symbol("uid"); // create a unique symbol
+obj[u1] = 2;
+console.log(obj) 
 //Symbol is a unique and immutable primitive value that can be used as a key for object properties. Each time you create a new Symbol, it is guaranteed to be unique, even if it has the same description as another Symbol. This makes Symbols useful for creating unique identifiers for object properties, avoiding name collisions.
+
+let a = 94057890n; // BigInt literal
+console.log(typeof a) // bigint
 
 //Reference data types
 //1. Object
