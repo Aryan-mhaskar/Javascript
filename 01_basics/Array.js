@@ -11,7 +11,7 @@ console.log(arr); // Output: [2, 3, 4, 5]
 arr.unshift(0); // Adds 0 to the beginning of the array
 console.log(arr); // Output: [0, 2, 3, 4, 5]
 
-arr.splice(2, 1); // Removes 1 element at index 2 (the number 3)
+arr.splice(2, 1,6); // Removes 1 element at index 2 (the number 3)
 console.log(arr); // Output: [0, 2, 4, 5]
 
 arr.slice(1, 3); // Creates a new array with elements from index 1 to 2 (not including index 3)
@@ -134,8 +134,22 @@ const apiResponse = {
 const {
     users: [
     {name:[first], skills:[,second]},
-    
-    
 ]} = apiResponse
 console.log(first)
 console.log(second)
+
+//spread
+const fruits = ['Apple', 'Banana'];
+const veggies = ['Carrot', 'Spinach'];
+// Combine arrays into a brand-new array
+const food = [...fruits, ...veggies, 'Mango'];
+console.log(food); // Output: ['Apple', 'Banana', 'Carrot', 'Spinach', 'Mango']
+
+//Rest
+function greetTeam(captain, ...members) {
+  console.log(`Captain: ${captain}`);
+  console.log(`Team: ${members}`);
+}
+greetTeam('Aarav', 'Priya', 'Rohan', 'Neha');
+// Captain: Aarav
+// Team: ['Priya', 'Rohan', 'Neha']
