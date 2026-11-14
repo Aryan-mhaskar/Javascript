@@ -86,3 +86,29 @@ const addn=(...numbers)=>{
     }, 0)
 }
 console.log(addn(10, 20, 30, 40));
+
+let student3 = {
+    name: "Aryan",
+    age: 21,
+    address: {
+        city: "Mumbai",
+        state: "Maharashtra"
+    }
+};
+const locatecity = student3?.address?.city
+console.log(locatecity);
+
+let product = {
+    name: "Laptop",
+    price: 50000,
+    brand: "HP"
+};
+console.log(Object.keys(product))
+console.log(Object.values(product))
+console.log(Object.entries(product))
+let key1 = "name"
+let value1 = "Laptop"
+console.log({[key1]:value1})
+console.log(key1)
+let nullish = product?.address??"Address not available"
+console.log(nullish);
