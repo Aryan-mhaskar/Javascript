@@ -40,3 +40,4 @@ let user = {
 let city = user.address?.city ?? "Mumbai";
 console.log(city);
 console.log(user)
+
