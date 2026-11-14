@@ -153,3 +153,17 @@ function greetTeam(captain, ...members) {
 greetTeam('Aarav', 'Priya', 'Rohan', 'Neha');
 // Captain: Aarav
 // Team: ['Priya', 'Rohan', 'Neha']
+
+let employees = [
+    { name: "A", salary: 20000 },
+    { name: "B", salary: 30000 },
+    { name: "C", salary: 40000 }
+];
+const salaries = employees.map((item)=>{
+    return item.salary
+})
+console.log(salaries)
+const totalsalary = salaries.reduce((total,result)=>{
+    return total+result
+})
+console.log(totalsalary)
