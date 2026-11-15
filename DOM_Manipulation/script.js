@@ -107,13 +107,3 @@ function removetodo() {
     }
 }
 
-let btn = document.querySelector("#btn");
-let remove = document.querySelector("#remove");
-function showMessage() {
-    alert("Button Clicked!");
-}
-btn.addEventListener("click", showMessage);
-remove.addEventListener("click",function(){
-    btn.removeEventListener("click",showMessage)
-    alert("click event removed !")
-});
