@@ -1,3 +1,4 @@
+
 let abcd = document.getElementById("abcd")
 console.log(abcd.innerText)
 
@@ -65,3 +66,54 @@ function removeSkill() {
         boxes.removeChild(boxes.lastElementChild);
     }
 }
+
+//Adding Todo
+let inputs = document.querySelector("#mytodo")
+let list = document.querySelector("#todos ul")
+function createtodo(){
+    let value = inputs.value.trim()
+
+    if(value === ""){
+        alert("Please enter a todo")
+        return null
+    }
+
+    let li = document.createElement("li")
+    li.textContent=value
+
+    inputs.value=""
+    return li
+}
+function addtodo(){
+    
+    let li = createtodo()
+    if(li){
+        let placeholder = document.querySelector("#placeholder")
+    if(placeholder){
+        placeholder.remove()
+    }
+        list.appendChild(li)
+    }
+}
+function removetodo() {
+    if(list.lastElementChild){
+        list.removeChild(list.lastElementChild)
+    }
+    if(list.children.length===0){
+        let li = document.createElement("li")
+        li.textContent="Add todo"
+        li.id="placeholder"
+        list.appendChild(li)
+    }
+}
+
+let btn = document.querySelector("#btn");
+let remove = document.querySelector("#remove");
+function showMessage() {
+    alert("Button Clicked!");
+}
+btn.addEventListener("click", showMessage);
+remove.addEventListener("click",function(){
+    btn.removeEventListener("click",showMessage)
+    alert("click event removed !")
+});
