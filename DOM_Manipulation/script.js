@@ -72,12 +72,10 @@ let inputs = document.querySelector("#mytodo")
 let list = document.querySelector("#todos ul")
 function createtodo(){
     let value = inputs.value.trim()
-
     if(value === ""){
         alert("Please enter a todo")
         return null
     }
-
     let li = document.createElement("li")
     li.textContent=value
 
@@ -85,7 +83,6 @@ function createtodo(){
     return li
 }
 function addtodo(){
-    
     let li = createtodo()
     if(li){
         let placeholder = document.querySelector("#placeholder")
