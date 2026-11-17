@@ -1,30 +1,34 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Task Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="container">
 
         <!-- Header -->
-        <header>
+        <header class="header">
             <div>
-                <h1>My Tasks</h1>
-                <p>Organize your day, one task at a time.</p>
+                <h1>My Task Manager</h1>
+                <p>Stay organized and get things done.</p>
             </div>
+
             <div class="profile">A</div>
         </header>
 
-        <!-- Summary Cards -->
+
+        <!-- Dashboard Summary -->
         <section class="summary">
 
             <div class="summary-card">
-                <span class="summary-icon pending-icon">◷</span>
+                <div class="icon pending-icon">◷</div>
                 <div>
                     <p>Pending Tasks</p>
                     <h2 id="pendingCount">0</h2>
@@ -32,7 +36,7 @@
             </div>
 
             <div class="summary-card">
-                <span class="summary-icon completed-icon">✓</span>
+                <div class="icon completed-icon">✓</div>
                 <div>
                     <p>Completed Tasks</p>
                     <h2 id="completedCount">0</h2>
@@ -41,58 +45,108 @@
 
         </section>
 
-        <!-- Add Task -->
-        <section class="add-section">
-            <h2>Add a New Task</h2>
 
-            <div id="input" class="input-group">
+        <!-- Add Task Section -->
+        <section class="add-section">
+
+            <h2>Add New Task</h2>
+
+            <div class="input-group">
                 <input
                     type="text"
                     id="task"
                     placeholder="What do you need to do?"
                 >
 
-                <button id="add">+ Add Task</button>
+                <button id="adds" type="button">
+                    <span>+</span> Add Task
+                </button>
             </div>
+
         </section>
+
 
         <!-- Pending Tasks -->
         <section class="task-section">
 
             <div class="section-heading">
-                <h2>Pending Tasks</h2>
-                <span class="task-label" id="pendingLabel">0 Tasks</span>
+                <div class="heading-title">
+                    <span class="heading-icon pending-heading-icon">◷</span>
+                    <h2>Pending Tasks</h2>
+                </div>
+
+                <span class="task-label" id="pendingLabel">
+                    0 Tasks
+                </span>
             </div>
 
             <ul id="pendingList" class="task-list">
-                <!-- Pending tasks will appear here -->
+
+                <!--
+                Dynamic task structure:
+
+                <li class="task-item">
+
+                    <div class="task-content">
+                        <input type="checkbox" class="task-checkbox">
+
+                        <span class="task-name">
+                            Learn JavaScript
+                        </span>
+                    </div>
+
+                    <div class="task-actions">
+                        <button class="edit-btn">Edit</button>
+                        <button class="delete-btn">Delete</button>
+                    </div>
+
+                </li>
+                -->
+
             </ul>
 
-            <p class="empty-message" id="pendingEmpty">
-                No pending tasks. Add something to get started!
-            </p>
+            <div id="pendingEmpty" class="empty-message">
+                <div class="empty-icon">📝</div>
+                <h3>No pending tasks</h3>
+                <p>Add a new task and start getting things done!</p>
+            </div>
 
         </section>
+
 
         <!-- Completed Tasks -->
         <section class="task-section">
 
             <div class="section-heading">
-                <h2>Completed Tasks</h2>
+                <div class="heading-title">
+                    <span class="heading-icon completed-heading-icon">✓</span>
+                    <h2>Completed Tasks</h2>
+                </div>
+
                 <span class="task-label completed-label" id="completedLabel">
                     0 Tasks
                 </span>
             </div>
 
             <ul id="completedList" class="task-list">
+
                 <!-- Completed tasks will appear here -->
+
             </ul>
 
-            <p class="empty-message" id="completedEmpty">
-                Your completed tasks will appear here.
-            </p>
+            <div id="completedEmpty" class="empty-message">
+                <div class="empty-icon">🎯</div>
+                <h3>No completed tasks yet</h3>
+                <p>Your completed tasks will appear here.</p>
+            </div>
 
         </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>Stay focused. Stay productive.</p>
+        </footer>
 
     </div>
 
