@@ -36,3 +36,10 @@ let ten = abcd(10)
 let twenty = abcd(20)
 console.log(ten(1200)) // Output: 1080
 console.log(twenty(1300)) // Output: 1040
+
+function abcde(){
+    let a = 12;
+    console.log(a)
+}
+let fnc = abcde()
+console.log(fnc)
