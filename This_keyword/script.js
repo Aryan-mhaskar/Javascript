@@ -9,7 +9,17 @@ let student = {
 };
 student.display();
 
-let btn = document.querySelector("#btn");
-btn.addEventListener("click", function() {
-    console.log(this);
-});
+// let btn = document.querySelector("#btn");
+// btn.addEventListener("click", function() {
+//     console.log(this);
+// });
+
+//call()
+let person = {
+    name:"Aryan"
+};
+function greet(Age){
+    console.log("Hello : "+this.name)
+    console.log("Age : "+Age)
+}
+greet.call(person,22)
