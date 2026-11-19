@@ -3,10 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button id="btn">Click Me</button>
+
+    <div class="container">
+        <h1>Employee Dashboard</h1>
+
+        <!-- Form -->
+        <form id="employeeForm">
+
+            <input type="text" id="username" placeholder="Enter username" required>
+
+            <input type="text" id="role" placeholder="Enter role" required>
+
+            <textarea id="bio" placeholder="Enter bio" required></textarea>
+
+            <label>Upload Photo</label>
+            <input type="file" id="photo" accept="image/*" required>
+
+            <button type="submit">Add Employee</button>
+        </form>
+
+        <!-- Employee Cards -->
+        <div class="employees" id="employees">
+
+        </div>
+
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
