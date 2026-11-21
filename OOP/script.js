@@ -76,3 +76,20 @@ class admin extends user{
 let u1 = new user("Aryan","Mumbai","aryan@05","aryan@gmail.com")
 let u2 = new user("abcd","Pune","abcd@09","abcd@gmail.com")
 let a1 = new admin("admin1","mumbai","admin1@123","admin1@gmail.com")
+
+//Prototype Inheritance
+function User(name){
+    this.name=name
+}
+User.prototype.login=function(){
+    console.log(`${this.name} logged in`)
+}
+function Admin(name){
+    User.call(this,name)
+}
+Admin.prototype=Object.create(User.prototype)
+Admin.prototype.constructor=Admin
+Admin.prototype.deleteuser=function(){
+    console.log(`${this.name} deleted a user`)
+}
+let admin1 = new Admin("Aryan")
