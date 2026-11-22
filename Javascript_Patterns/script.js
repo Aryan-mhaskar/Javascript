@@ -54,3 +54,4 @@ console.log(iphone.checkStock())
 
 console.log(kitkat.checkStock())
 console.log(kitkat.buy(7)) 
+
