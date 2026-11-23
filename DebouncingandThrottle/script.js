@@ -15,9 +15,9 @@ input.addEventListener("input",debounce(function(){
 },500)
 );
 
+
 // Throttling
 let btn = document.querySelector("#btn")
-
 function throttling(fnc,interval){
     let timer = 0
     return function(args){
