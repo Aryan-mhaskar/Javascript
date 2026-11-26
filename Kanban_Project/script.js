@@ -28,6 +28,8 @@ let p = document.querySelector("#p")
 let p2 = document.querySelector("#p2")
 let p3 = document.querySelector("#p3")
 
+let draggedCard = null;
+
 add_btn.addEventListener("click", function () {
     modal.style.display = "flex";
 });
@@ -88,6 +90,8 @@ function appendcards() {
     deleteBtn.classList.add("delete-btn");
     deleteBtn.textContent = "Delete";
 
+    taskCard.setAttribute("draggable", "true");
+
     taskActions.append(progressBtn, doneBtn, deleteBtn);
 
     taskCard.append(
@@ -111,10 +115,8 @@ function todocount() {
 }
 function prog_count() {
     let progcount = progress_tasklist.querySelectorAll(".task-card").length;
-
     dash_Progress_count.textContent = progcount;
     Progress_count.textContent = progcount;
-
     return progcount;
 }
 function done_counter() {
@@ -124,13 +126,63 @@ function done_counter() {
     return donecount
 }
 
+function updateEmptyStates() {
+    if (todocount() === 0) {
+        todo_tasklist.appendChild(p);
+    } else {
+        p.remove();
+    }
+
+    if (prog_count() === 0) {
+        progress_tasklist.appendChild(p2);
+    } else {
+        p2.remove();
+    }
+
+    if (done_counter() === 0) {
+        done_tasklist.appendChild(p3);
+    } else {
+        p3.remove();
+    }
+}
+
+
+let columns = [todo_tasklist, progress_tasklist, done_tasklist];
+
+columns.forEach(function (column) {
+    column.addEventListener("dragover", function (e) {
+        e.preventDefault();
+    });
+});
+
+document.addEventListener("dragstart", function (e) {
+    if (e.target.classList.contains("task-card")) {
+        draggedCard = e.target;
+    }
+});
+
+document.addEventListener("dragend", function () {
+    draggedCard = null;
+});
+
+columns.forEach(function (column) {
+    column.addEventListener("drop", function (e) {
+        e.preventDefault();
+
+        if (draggedCard) {
+            column.append(draggedCard);
+        }
+        updateEmptyStates();
+    });
+});
+
 formsave.addEventListener("click", function () {
     modal.style.display = "none"
     if (p) {
         p.remove()
     }
-    appendcards()
-    todocount()
+    appendcards();
+    updateEmptyStates();
 })
 
 todo_tasklist.addEventListener("click", function (e) {
@@ -138,15 +190,7 @@ todo_tasklist.addEventListener("click", function (e) {
         let card = e.target.closest(".task-card");
         progress_tasklist.append(card);
 
-        let count = todocount();
-
-        if (count === 0) {
-            todo_tasklist.appendChild(p);
-        }
-        prog_count();
-        if (progress_tasklist.contains(p2)) {
-            p2.remove()
-        }
+        updateEmptyStates();
     }
 });
 
@@ -155,16 +199,7 @@ progress_tasklist.addEventListener("click", function (e) {
         let card = e.target.closest(".task-card");
         done_tasklist.append(card);
 
-        let progcount = prog_count();
-
-        if (progcount === 0) {
-            progress_tasklist.appendChild(p2)
-        }
-
-        done_counter();
-        if (done_tasklist.contains(p3)) {
-            p3.remove()
-        }
+        updateEmptyStates()
     }
 });
 
@@ -172,10 +207,7 @@ done_tasklist.addEventListener("click", function (e) {
     if (e.target.classList.contains("delete-btn")) {
         let card = e.target.closest(".task-card");
         card.remove();
-        let donecount = done_counter()
-        if (donecount === 0) {
-            done_tasklist.appendChild(p3)
-        };
+        updateEmptyStates()
         done_counter();
     }
 });
