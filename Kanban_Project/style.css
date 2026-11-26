@@ -354,6 +354,7 @@ body {
     align-items: center;
     padding: 20px;
     z-index: 1000;
+    backdrop-filter: blur(7px);
 }
 
 /* Modal Box */

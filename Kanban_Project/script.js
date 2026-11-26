@@ -40,38 +40,40 @@ close.addEventListener("click", function () {
     modal.style.display = "none"
 })
 
-function appendcards() {
+function appendcards(task) {
     let taskCard = document.createElement("div");
     taskCard.classList.add("task-card");
 
     let priority = document.createElement("span");
-    if (task_priority.value === "High") {
+
+    if (task.priority === "High") {
         priority.classList.add("priority", "high");
     }
-    else if (task_priority.value === "Medium") {
+    else if (task.priority === "Medium") {
         priority.classList.add("priority", "medium");
     }
     else {
         priority.classList.add("priority", "low");
     }
-    priority.textContent = task_priority.value
+
+    priority.textContent = task.priority;
 
     let title = document.createElement("h4");
-    title.textContent = task_title.value
+    title.textContent = task.title;
 
     let description = document.createElement("p");
-    description.textContent = task_desc.value;
+    description.textContent = task.description;
 
     let taskFooter = document.createElement("div");
     taskFooter.classList.add("task-footer");
 
     let category = document.createElement("span");
     category.classList.add("category");
-    category.textContent = task_cat.value;
+    category.textContent = task.category;
 
     let date = document.createElement("span");
     date.classList.add("date");
-    date.textContent = new Date().toLocaleDateString();
+    date.textContent = task.date;
 
     taskFooter.append(category, date);
 
@@ -90,6 +92,7 @@ function appendcards() {
     deleteBtn.classList.add("delete-btn");
     deleteBtn.textContent = "Delete";
 
+    taskCard.dataset.taskId = task.id;
     taskCard.setAttribute("draggable", "true");
 
     taskActions.append(progressBtn, doneBtn, deleteBtn);
@@ -101,11 +104,17 @@ function appendcards() {
         taskFooter,
         taskActions
     );
-    todo_tasklist.append(taskCard);
+
+    if (task.status === "todo") {
+        todo_tasklist.append(taskCard);
+    }
+    else if (task.status === "progress") {
+        progress_tasklist.append(taskCard);
+    }
+    else if (task.status === "done") {
+        done_tasklist.append(taskCard);
+    }
 }
-formsave.addEventListener("click", function (dets) {
-    dets.preventDefault()
-})
 
 function todocount() {
     let count = todo_tasklist.querySelectorAll(".task-card").length;
@@ -170,25 +179,95 @@ columns.forEach(function (column) {
         e.preventDefault();
 
         if (draggedCard) {
-            column.append(draggedCard);
+            let card = draggedCard;
+
+            column.append(card);
+
+            let status;
+
+            if (column === todo_tasklist) {
+                status = "todo";
+            }
+            else if (column === progress_tasklist) {
+                status = "progress";
+            }
+            else {
+                status = "done";
+            }
+
+            changeTaskStatus(card, status);
+
+            updateEmptyStates();
         }
-        updateEmptyStates();
     });
 });
 
-formsave.addEventListener("click", function () {
-    modal.style.display = "none"
-    if (p) {
-        p.remove()
+let tasks = [];
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+function loadTasks() {
+    let savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+        tasks = JSON.parse(savedTasks);
     }
-    appendcards();
+}
+
+function changeTaskStatus(card, status) {
+    let taskId = Number(card.dataset.taskId);
+
+    let task = tasks.find(function (t) {
+        return t.id === taskId;
+    });
+
+    if (task) {
+        task.status = status;
+        saveTasks();
+    }
+}
+
+formsave.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    if (
+        task_title.value.trim() === "" ||
+        task_desc.value.trim() === "" ||
+        task_cat.value.trim() === "" ||
+        task_priority.value.trim() === ""
+    ) {
+        alert("Please fill All details!");
+        return;
+    }
+
+    let task = {
+        id: Date.now(),
+        title: task_title.value,
+        description: task_desc.value,
+        category: task_cat.value,
+        priority: task_priority.value,
+        date: new Date().toLocaleDateString(),
+        status: "todo"
+    };
+
+    tasks.push(task);
+    saveTasks();
+
+    modal.style.display = "none";
+
+    appendcards(task);
     updateEmptyStates();
-})
+
+    form.reset();
+});
 
 todo_tasklist.addEventListener("click", function (e) {
     if (e.target.classList.contains("progress-btn")) {
         let card = e.target.closest(".task-card");
+
         progress_tasklist.append(card);
+
+        changeTaskStatus(card, "progress");
 
         updateEmptyStates();
     }
@@ -197,17 +276,36 @@ todo_tasklist.addEventListener("click", function (e) {
 progress_tasklist.addEventListener("click", function (e) {
     if (e.target.classList.contains("done-btn")) {
         let card = e.target.closest(".task-card");
+
         done_tasklist.append(card);
 
-        updateEmptyStates()
+        changeTaskStatus(card, "done");
+
+        updateEmptyStates();
     }
 });
 
 done_tasklist.addEventListener("click", function (e) {
     if (e.target.classList.contains("delete-btn")) {
         let card = e.target.closest(".task-card");
+
+        let taskId = Number(card.dataset.taskId);
+
+        tasks = tasks.filter(function (task) {
+            return task.id !== taskId;
+        });
+
+        saveTasks();
+
         card.remove();
-        updateEmptyStates()
-        done_counter();
+        updateEmptyStates();
     }
 });
+
+loadTasks();
+
+tasks.forEach(function (task) {
+    appendcards(task);
+});
+
+updateEmptyStates();
