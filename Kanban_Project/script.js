@@ -1,0 +1,181 @@
+let dash_todo_count = document.querySelector("#dash-todo-count")
+let todo_in_progressCount = document.querySelector("#todo-in-progressCount")
+let todo_completed_count = document.querySelector("#todo-completed-count")
+let add_btn = document.querySelector(".add-btn")
+let modal = document.querySelector(".modal")
+let form = document.querySelector("#task-form")
+let formcancel = document.querySelector("#cancel-task")
+let formsave = document.querySelector(".save-btn")
+let close = document.querySelector(".close-btn")
+let todo_count = document.querySelector("#todo_count")
+
+let todo_tasklist = document.querySelector("#todo_tasklist")
+let formsavebtn = document.querySelector(".save-btn")
+let task_title = document.querySelector("#task-title")
+let task_desc = document.querySelector("#task-description")
+let task_cat = document.querySelector("#task-category")
+let task_priority = document.querySelector("#task-priority")
+
+let progress_tasklist = document.querySelector("#inProgress_tasklist");
+let Progress_count = document.querySelector("#progressCount")
+let dash_Progress_count = document.querySelector("#dash-todo-in-progressCount")
+
+let done_count = document.querySelector("#doneCount")
+let dash_done_count = document.querySelector("#dash-todo-completed-count")
+let done_tasklist = document.querySelector("#done_tasklist")
+
+let p = document.querySelector("#p")
+let p2 = document.querySelector("#p2")
+let p3 = document.querySelector("#p3")
+
+add_btn.addEventListener("click", function () {
+    modal.style.display = "flex";
+});
+formcancel.addEventListener("click", function () {
+    modal.style.display = "none"
+})
+close.addEventListener("click", function () {
+    modal.style.display = "none"
+})
+
+function appendcards() {
+    let taskCard = document.createElement("div");
+    taskCard.classList.add("task-card");
+
+    let priority = document.createElement("span");
+    if (task_priority.value === "High") {
+        priority.classList.add("priority", "high");
+    }
+    else if (task_priority.value === "Medium") {
+        priority.classList.add("priority", "medium");
+    }
+    else {
+        priority.classList.add("priority", "low");
+    }
+    priority.textContent = task_priority.value
+
+    let title = document.createElement("h4");
+    title.textContent = task_title.value
+
+    let description = document.createElement("p");
+    description.textContent = task_desc.value;
+
+    let taskFooter = document.createElement("div");
+    taskFooter.classList.add("task-footer");
+
+    let category = document.createElement("span");
+    category.classList.add("category");
+    category.textContent = task_cat.value;
+
+    let date = document.createElement("span");
+    date.classList.add("date");
+    date.textContent = new Date().toLocaleDateString();
+
+    taskFooter.append(category, date);
+
+    let taskActions = document.createElement("div");
+    taskActions.classList.add("task-actions");
+
+    let progressBtn = document.createElement("button");
+    progressBtn.classList.add("progress-btn");
+    progressBtn.textContent = "In Progress";
+
+    let doneBtn = document.createElement("button");
+    doneBtn.classList.add("done-btn");
+    doneBtn.textContent = "Done";
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("delete-btn");
+    deleteBtn.textContent = "Delete";
+
+    taskActions.append(progressBtn, doneBtn, deleteBtn);
+
+    taskCard.append(
+        priority,
+        title,
+        description,
+        taskFooter,
+        taskActions
+    );
+    todo_tasklist.append(taskCard);
+}
+formsave.addEventListener("click", function (dets) {
+    dets.preventDefault()
+})
+
+function todocount() {
+    let count = todo_tasklist.querySelectorAll(".task-card").length;
+    dash_todo_count.textContent = count;
+    todo_count.textContent = count;
+    return count
+}
+function prog_count() {
+    let progcount = progress_tasklist.querySelectorAll(".task-card").length;
+
+    dash_Progress_count.textContent = progcount;
+    Progress_count.textContent = progcount;
+
+    return progcount;
+}
+function done_counter() {
+    let donecount = done_tasklist.querySelectorAll(".task-card").length;
+    done_count.textContent = donecount;
+    dash_done_count.textContent = donecount;
+    return donecount
+}
+
+formsave.addEventListener("click", function () {
+    modal.style.display = "none"
+    if (p) {
+        p.remove()
+    }
+    appendcards()
+    todocount()
+})
+
+todo_tasklist.addEventListener("click", function (e) {
+    if (e.target.classList.contains("progress-btn")) {
+        let card = e.target.closest(".task-card");
+        progress_tasklist.append(card);
+
+        let count = todocount();
+
+        if (count === 0) {
+            todo_tasklist.appendChild(p);
+        }
+        prog_count();
+        if (progress_tasklist.contains(p2)) {
+            p2.remove()
+        }
+    }
+});
+
+progress_tasklist.addEventListener("click", function (e) {
+    if (e.target.classList.contains("done-btn")) {
+        let card = e.target.closest(".task-card");
+        done_tasklist.append(card);
+
+        let progcount = prog_count();
+
+        if (progcount === 0) {
+            progress_tasklist.appendChild(p2)
+        }
+
+        done_counter();
+        if (done_tasklist.contains(p3)) {
+            p3.remove()
+        }
+    }
+});
+
+done_tasklist.addEventListener("click", function (e) {
+    if (e.target.classList.contains("delete-btn")) {
+        let card = e.target.closest(".task-card");
+        card.remove();
+        let donecount = done_counter()
+        if (donecount === 0) {
+            done_tasklist.appendChild(p3)
+        };
+        done_counter();
+    }
+});
